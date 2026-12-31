@@ -10,7 +10,7 @@
   <meta property="og:title" content="UK High Income Child Benefit Charge Calculator (2026/27)">
   <meta property="og:description" content="Exact BigInt quarter-pence UK HICBC calculator for 2026/27 (£27.05 / £17.90, 53 Mondays, s.681C(3) triple statutory floor rounding &amp; SIPP / Salary Sacrifice rescue).">
   <title>UK High Income Child Benefit Charge Calculator (2026/27)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yh7KFCRuR/r3s2iHEBYLh+rMrixnOxNyskItk1yRPDE=' 'sha256-HEwnTzfMqgvlm55jZQ5ZNu3boRRkvuoN6KpTaTBdIP0=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-6y8ecu3zILErc8Dg+P2BuVkhXqzKcTc+AqNGo21siQE=' 'sha256-dMf9VTXcle2gNil9VnTWlvIQr+ZVq2xG01KTvzteVys=' 'sha256-bQ/vyTVy9BaiUCMMF3HIvDZhOiiF4kF3U+yMqq4Y4Kg='; style-src 'sha256-ae8eRyqGwIBtd4fZM6QPuEac1Bgb/wDHHmoUz2MeFbI='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-HEwnTzfMqgvlm55jZQ5ZNu3boRRkvuoN6KpTaTBdIP0=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-6y8ecu3zILErc8Dg+P2BuVkhXqzKcTc+AqNGo21siQE=' 'sha256-dMf9VTXcle2gNil9VnTWlvIQr+ZVq2xG01KTvzteVys=' 'sha256-bQ/vyTVy9BaiUCMMF3HIvDZhOiiF4kF3U+yMqq4Y4Kg='; style-src 'sha256-3drT9LOo0s6h8wrixdq7ZrGRIcHBUp9gzEnb0IjP6Vk='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -515,6 +515,27 @@ dialog {
   font-size: 0.84rem;
 }
 
+
+/* Mobile 44px tap-target guardrail (WCAG / Verify Web App smoke) */
+@media (max-width: 860px) {
+  button,
+  select,
+  input[type="number"],
+  input[type="text"],
+  input[type="date"],
+  .icon-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .chip,
+  .chip-btn,
+  .chip-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media print {
   body { padding: 0; background: #fff; }
   .topbar, .law-banner, .mobile-summary-strip, .preset-row, .action-row, .storage-bar, dialog, #resetBtn, .toast-status, .alert-host { display: none !important; }
@@ -722,7 +743,7 @@ SOFTWARE.</pre></details> · <a id="moreApps" href="https://peterkuo.github.io/w
     <p data-text="fixedVersion"></p>
   </dialog>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
