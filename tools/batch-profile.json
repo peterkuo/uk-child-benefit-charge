@@ -1,0 +1,59 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "UK-HICBC-AMOUNT: Strict GBP pence parser (2 decimals, ungrouped, unsigned, 0..10,000,000.00 GBP)",
+      "regional": true
+    },
+    "grossIncomeField": {
+      "kind": "field",
+      "basis": "Higher-earner taxable income in GBP (0.00..10,000,000.00)",
+      "regional": true
+    },
+    "rasPensionField": {
+      "kind": "field",
+      "basis": "Net Relief-at-Source personal pension contribution in GBP (grossed up x5/4)",
+      "regional": true
+    },
+    "childrenField": {
+      "kind": "field",
+      "basis": "Qualifying children integer (0..20)",
+      "regional": true
+    },
+    "weeksField": {
+      "kind": "field",
+      "basis": "Child Benefit entitlement weeks in 2026/27 (0..53 Mondays)",
+      "regional": true
+    },
+    "hicbcFirstStepBoundary": {
+      "kind": "boundary",
+      "basis": "ITEPA 2003 s.681C(3) £60,200 first 1% step for default 2 children 53 weeks (floor(2382*1/100)=23)",
+      "regional": true
+    },
+    "hicbcUpper80kBoundary": {
+      "kind": "boundary",
+      "basis": "ITEPA 2003 s.681C(2)-(3) £80,000 100% cap with whole-pound floor (2382.35 -> £2,382)",
+      "regional": true
+    }
+  }
+}

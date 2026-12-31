@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en-GB" data-region="UK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="UK 2026/27 High Income Child Benefit Charge (HICBC) &amp; Pension Rescue Calculator — ITEPA 2003 ss.681B-681H, £60k-£80k taper, 53 Mondays, 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UK High Income Child Benefit Charge Calculator (2026/27)">
+  <meta property="og:description" content="Exact BigInt quarter-pence UK HICBC calculator for 2026/27 (£27.05 / £17.90, 53 Mondays, s.681C(3) triple statutory floor rounding &amp; SIPP / Salary Sacrifice rescue).">
+  <title>UK High Income Child Benefit Charge Calculator (2026/27)</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://taione.goatcounter.com; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <a class="skip-link" href="#main" data-text="skipToMain">Skip to calculator</a>
+  <main id="main">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <path d="M8 16h8M9 12h6M10 8h4"></path>
+          </svg>
+          <strong data-text="appName">UK High Income Child Benefit Charge</strong>
+        </div>
+        <span class="sub" data-text="appSub">2026/27 · HMRC ITEPA 2003 ss.681B–681H</span>
+      </div>
+      <div class="top-actions">
+        <label class="sr-only" for="langSelect" data-text="langLabel">Language</label>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh-TW">繁體中文</option>
+        </select>
+        <a id="offline" class="btn-ghost" href="./offline.html" download="uk-child-benefit-charge-offline.html" data-text="offlineSave" data-title="offlineTitle">Offline Copy</a>
+        <button id="aboutBtn" type="button" class="btn-ghost" data-text="about">About</button>
+      </div>
+    </header>
+
+    <div class="law-banner" role="note">
+      <span class="law-pill" data-text="lawBadge">2026/27 Tax Year · £60k–£80k Taper · 53 Mondays</span>
+    </div>
+
+    <div id="alertHost" class="alert-host" aria-live="polite"></div>
+
+    <section class="mobile-summary-strip" aria-label="Live HICBC Summary">
+      <div class="ms-item"><span data-text="kpiCharge">Annual HICBC Tax Charge</span><strong id="msChargeVal">£1,191</strong></div>
+      <div class="ms-item"><span data-text="kpiNetKept">Net Child Benefit Kept</span><strong id="msNetKeptVal">£1,191.35</strong></div>
+      <div class="ms-item"><span data-text="rowRasNeeded">Net SIPP Rescue</span><strong id="msRasVal">£8,000.00</strong></div>
+    </section>
+
+    <div class="calc-grid">
+      <section class="panel inputs-panel" aria-labelledby="inputsHeading">
+        <div class="section-head">
+          <h1 id="inputsHeading" data-text="inputsHeading">Higher-Earner &amp; Family Inputs</h1>
+          <button id="resetBtn" type="button" class="btn-sm" data-text="resetBtn">Reset</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Quick Scenarios">
+          <button type="button" class="chip" data-preset="midpoint2Kids" data-text="presetMidpoint">2 kids · £70k (50%)</button>
+          <button type="button" class="chip" data-preset="pensionRescue" data-text="presetRescue">£70k + £8k SIPP Rescue</button>
+          <button type="button" class="chip" data-preset="s681cBoundary" data-text="presetBoundary">£79.8k (99% s.681C)</button>
+          <button type="button" class="chip" data-preset="highEarnerAA" data-text="presetHighAA">£125k (AA Alert)</button>
+        </div>
+
+        <div class="fields-grid">
+          <div class="field">
+            <label for="numberOfChildren" data-text="lblChildren">Qualifying Children</label>
+            <input id="numberOfChildren" name="numberOfChildren" type="number" inputmode="numeric" min="0" max="20" step="1" value="2">
+            <small class="hint" data-text="hintChildren">Eldest £27.05/wk, each additional £17.90/wk (SI 2026/232)</small>
+          </div>
+          <div class="field">
+            <label for="weeksEntitled" data-text="lblWeeks">Child Benefit Weeks (2026/27)</label>
+            <input id="weeksEntitled" name="weeksEntitled" type="number" inputmode="numeric" min="0" max="53" step="1" value="53">
+            <small class="hint" data-text="hintWeeks">Full 2026/27 year has 53 Mondays (6 Apr 2026 – 5 Apr 2027); 0 = opted out</small>
+          </div>
+          <div class="field field-wide">
+            <label for="grossTaxableIncomeGbp" data-text="lblGrossIncome">Higher Earner Taxable Income (£ / yr)</label>
+            <input id="grossTaxableIncomeGbp" name="grossTaxableIncomeGbp" type="text" inputmode="decimal" autocomplete="off" value="70000.00">
+            <small class="hint" data-text="hintGrossIncome">Net income before personal allowance (after existing salary sacrifice)</small>
+          </div>
+          <div class="field field-wide">
+            <label for="extraSalarySacrificeGbp" data-text="lblSalarySac">Extra Salary Sacrifice / Net-Pay Pension (£ / yr)</label>
+            <input id="extraSalarySacrificeGbp" name="extraSalarySacrificeGbp" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            <small class="hint" data-text="hintSalarySac">Reduces Adjusted Net Income pound-for-pound (subject to NMW)</small>
+          </div>
+          <div class="field">
+            <label for="netRasPensionGbp" data-text="lblRasPension">Relief-at-Source Personal Pension — Net Paid (£ / yr)</label>
+            <input id="netRasPensionGbp" name="netRasPensionGbp" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            <small class="hint" data-text="hintRasPension">e.g. SIPP net cash paid; grossed up ×1.25 (20% UK basic rate)</small>
+          </div>
+          <div class="field">
+            <label for="netGiftAidGbp" data-text="lblGiftAid">Gift Aid Donations — Net Cash Paid (£ / yr)</label>
+            <input id="netGiftAidGbp" name="netGiftAidGbp" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            <small class="hint" data-text="hintGiftAid">Grossed up ×1.25 under ITA 2007 ss.58 &amp; 998</small>
+          </div>
+        </div>
+
+        <div class="storage-bar">
+          <label class="toggle-label">
+            <input id="saveToggle" type="checkbox">
+            <span data-text="saveToggle">Save locally in this browser</span>
+          </label>
+          <div class="clear-controls">
+            <button id="clearSavedBtn" type="button" class="btn-sm" hidden data-text="clearSaved">Clear saved data</button>
+            <button id="confirmClearBtn" type="button" class="btn-sm btn-danger" hidden data-text="confirmClear">Confirm clear?</button>
+            <button id="cancelClearBtn" type="button" class="btn-sm" hidden data-text="cancelBtn">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel results-panel" aria-labelledby="resultsHeading">
+        <div class="section-head">
+          <h2 id="resultsHeading" data-text="resultsHeading">2026/27 HICBC &amp; Pension Rescue Results</h2>
+          <div class="action-row">
+            <button id="copyBtn" type="button" class="btn-sm" data-text="copyBtn">Copy Summary</button>
+            <button id="csvBtn" type="button" class="btn-sm" data-text="csvBtn">Export CSV</button>
+            <button id="shareBtn" type="button" class="btn-sm" data-text="shareBtn">Share Link</button>
+            <button id="printBtn" type="button" class="btn-sm" data-text="printBtn">Print A4</button>
+          </div>
+        </div>
+
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi kpi-primary">
+            <span class="kpi-label" data-text="kpiCharge">Annual HICBC Tax Charge</span>
+            <strong id="kpiChargeVal" class="kpi-value">£1,191</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiNetKept">Net Child Benefit Kept</span>
+            <strong id="kpiNetKeptVal" class="kpi-value">£1,191.35</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiAni">Adjusted Net Income (ANI)</span>
+            <strong id="kpiAniVal" class="kpi-value">£70,000.00</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiPct">Clawback Rate</span>
+            <strong id="kpiPctVal" class="kpi-value">50%</strong>
+          </div>
+        </div>
+
+        <div class="breakdown-block">
+          <h3 data-text="breakdownHeading">Statutory Calculation Breakdown (ITEPA 2003 s.681C)</h3>
+          <dl class="kv-list">
+            <div><dt data-text="rowWeeklyCb">Weekly Child Benefit Rate</dt><dd id="rowWeeklyCbVal">£44.95</dd></div>
+            <div><dt data-text="rowAnnualCb">Gross Annual Child Benefit</dt><dd id="rowAnnualCbVal">£2,382.35</dd></div>
+            <div><dt data-text="rowWholeCb">Statutory Whole-Pound Base (s.681C(3)(a))</dt><dd id="rowWholeCbVal">£2,382</dd></div>
+            <div><dt data-text="rowAni">Adjusted Net Income (ITA 2007 s.58)</dt><dd id="rowAniVal">£70,000.00</dd></div>
+            <div><dt data-text="rowPct">Appropriate Percentage (1% per £200 over £60k)</dt><dd id="rowPctVal">50%</dd></div>
+            <div><dt data-text="rowCharge">HICBC Charge (floored to whole £1)</dt><dd id="rowChargeVal">£1,191</dd></div>
+            <div><dt data-text="rowNetKept">Net Child Benefit Retained</dt><dd id="rowNetKeptVal">£1,191.35</dd></div>
+          </dl>
+        </div>
+
+        <div class="breakdown-block rescue-block">
+          <h3 data-text="rescueHeading">Pension Rescue to £60,000 ANI (Keep 100% Benefit)</h3>
+          <dl class="kv-list">
+            <div><dt data-text="rowSacNeeded">Salary Sacrifice / Net-Pay Pension Needed (Gross)</dt><dd id="rowSacNeededVal">£10,000.00</dd></div>
+            <div><dt data-text="rowRasNeeded">Relief-at-Source (SIPP) Net Cash Needed (80%)</dt><dd id="rowRasNeededVal">£8,000.00</dd></div>
+          </dl>
+          <p id="aaWarningBox" class="warn-box" hidden data-text="aaWarning"></p>
+        </div>
+
+        <p id="toastStatus" class="toast-status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <section class="panel sources-panel" aria-labelledby="sourcesHeading">
+      <h2 id="sourcesHeading" data-text="sourcesHeading">Official 2026/27 Primary Sources &amp; Caveats</h2>
+      <p class="caveat" data-text="caveatText"></p>
+      <ul class="source-list">
+        <li><a href="https://www.legislation.gov.uk/ukpga/2003/1/part/10/chapter/8" target="_blank" rel="noopener noreferrer">ITEPA 2003 Part 10 Chapter 8 (ss. 681B–681H)</a></li>
+        <li><a href="https://www.legislation.gov.uk/ukpga/2024/12/section/5" target="_blank" rel="noopener noreferrer">Finance (No. 2) Act 2024 (c. 12), s. 5</a></li>
+        <li><a href="https://www.legislation.gov.uk/uksi/2026/232/article/2/made" target="_blank" rel="noopener noreferrer">SI 2026/232 — Child Benefit Up-rating Order 2026 (£27.05 / £17.90)</a></li>
+        <li><a href="https://www.legislation.gov.uk/ukpga/2007/3/section/58" target="_blank" rel="noopener noreferrer">ITA 2007 s. 58 — Adjusted Net Income</a></li>
+        <li><a href="https://www.legislation.gov.uk/ukpga/2007/3/section/998/2022-04-06" target="_blank" rel="noopener noreferrer">ITA 2007 s. 998 — Grossing Up (20% Basic Rate)</a></li>
+        <li><a href="https://www.gov.uk/child-benefit-tax-charge" target="_blank" rel="noopener noreferrer">GOV.UK / HMRC — High Income Child Benefit Charge</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="dialog-head">
+      <h2 id="aboutTitle" data-text="about">About</h2>
+      <button id="closeAboutBtn" type="button" class="btn-sm" data-text="close">Close</button>
+    </div>
+    <p data-text="aboutBody"></p>
+    <p class="meta-line">Rule Set: <code>uk-hmrc-hicbc-2026-27</code> · <span id="activeVersion">v001</span> · <a href="./LICENSE" dir="ltr">MIT License</a> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
+    <!-- web:install -->
+    <div class="update-row">
+      <span data-text="browserUpdates">Updates load automatically when online.</span>
+      <button id="update" type="button" class="btn-sm" hidden data-text="checkUpdate">Check update</button>
+      <span id="updateStatus" role="status" aria-live="polite"></span>
+    </div>
+    <div id="versions" hidden>
+      <p id="versionNotice"></p>
+      <div id="pastVersions"></div>
+      <button id="allVersions" type="button" class="btn-sm" hidden></button>
+    </div>
+    <!-- /web:install -->
+  </dialog>
+</body>
+</html>

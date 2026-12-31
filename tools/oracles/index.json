@@ -1,0 +1,1121 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "uk-child-benefit-charge",
+  "cases": [
+    {
+      "id": "uk-01-exact-60k-no-charge",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681C",
+        "S2:s.5",
+        "S5:SI2026/232"
+      ],
+      "derivation": [
+        "1 child, 53 weeks = 1433.65, ANI=60000 -> 0%, HICBC=0, netKept=1433.65"
+      ],
+      "input": {
+        "numberOfChildren": "1",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "60000.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "weeklyChildBenefitPence": 2705,
+        "annualChildBenefitPence": 143365,
+        "annualChildBenefitWholeGbp": 1433,
+        "aniQuarterPence": 24000000,
+        "aniDisplayPence": 6000000,
+        "hicbcPct": 0,
+        "hicbcChargeGbp": 0,
+        "hicbcChargePence": 0,
+        "netChildBenefitKeptPence": 143365,
+        "salarySacrificeNeededPence": 0,
+        "rasNetCashNeededPence": 0,
+        "exceedsStandardPensionAA": false,
+        "status": "NO_CHARGE"
+      }
+    },
+    {
+      "id": "uk-02-60000-01-below-first-step",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681B,s.681C(3)"
+      ],
+      "derivation": [
+        "ANI=60000.01 -> floor(0.01/200)=0%, HICBC=0, status=BELOW_FIRST_STEP"
+      ],
+      "input": {
+        "numberOfChildren": "1",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "60000.01",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "hicbcPct": 0,
+        "hicbcChargeGbp": 0,
+        "netChildBenefitKeptPence": 143365,
+        "salarySacrificeNeededPence": 1,
+        "rasNetCashNeededPence": 1,
+        "status": "BELOW_FIRST_STEP"
+      }
+    },
+    {
+      "id": "uk-03-60199-99-below-first-step",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681C(3)(b)"
+      ],
+      "derivation": [
+        "ANI=60199.99 -> floor(199.99/200)=0%, HICBC=0, status=BELOW_FIRST_STEP"
+      ],
+      "input": {
+        "numberOfChildren": "1",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "60199.99",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "hicbcPct": 0,
+        "hicbcChargeGbp": 0,
+        "netChildBenefitKeptPence": 143365,
+        "status": "BELOW_FIRST_STEP"
+      }
+    },
+    {
+      "id": "uk-04-60200-first-1pct-step",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681C(1)-(3)"
+      ],
+      "derivation": [
+        "ANI=60200 -> 1%, floor(1433*1/100)=14, netKept=1419.65"
+      ],
+      "input": {
+        "numberOfChildren": "1",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "60200.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "hicbcPct": 1,
+        "hicbcChargeGbp": 14,
+        "hicbcChargePence": 1400,
+        "netChildBenefitKeptPence": 141965,
+        "salarySacrificeNeededPence": 20000,
+        "rasNetCashNeededPence": 16000,
+        "status": "PARTIAL_CHARGE"
+      }
+    },
+    {
+      "id": "uk-05-2kids-53wks-70k-midpoint",
+      "kind": "amount",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681C",
+        "S5:SI2026/232"
+      ],
+      "derivation": [
+        "2 kids 53w = 2382.35 -> whole 2382, ANI=70000 -> 50%, HICBC=1191, netKept=1191.35"
+      ],
+      "input": {
+        "numberOfChildren": "2",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "70000.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "weeklyChildBenefitPence": 4495,
+        "annualChildBenefitPence": 238235,
+        "annualChildBenefitWholeGbp": 2382,
+        "hicbcPct": 50,
+        "hicbcChargeGbp": 1191,
+        "netChildBenefitKeptPence": 119135,
+        "salarySacrificeNeededPence": 1000000,
+        "rasNetCashNeededPence": 800000,
+        "exceedsStandardPensionAA": false,
+        "status": "PARTIAL_CHARGE"
+      }
+    },
+    {
+      "id": "uk-06-2kids-52wks-partial-year-70k",
+      "kind": "amount",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681C,s.681H(3)"
+      ],
+      "derivation": [
+        "2 kids 52w = 2337.40 -> whole 2337, 50% -> floor(1168.5)=1168, netKept=1169.40"
+      ],
+      "input": {
+        "numberOfChildren": "2",
+        "weeksEntitled": "52",
+        "grossTaxableIncomeGbp": "70000.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "annualChildBenefitPence": 233740,
+        "annualChildBenefitWholeGbp": 2337,
+        "hicbcPct": 50,
+        "hicbcChargeGbp": 1168,
+        "netChildBenefitKeptPence": 116940,
+        "status": "PARTIAL_CHARGE"
+      }
+    },
+    {
+      "id": "uk-07-3kids-53wks-75500-77pct",
+      "kind": "amount",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681C",
+        "S5:SI2026/232"
+      ],
+      "derivation": [
+        "3 kids 53w = 3331.05 -> whole 3331, ANI=75500 -> floor(15500/200)=77%, floor(3331*77/100)=2564"
+      ],
+      "input": {
+        "numberOfChildren": "3",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "75500.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "weeklyChildBenefitPence": 6285,
+        "annualChildBenefitPence": 333105,
+        "annualChildBenefitWholeGbp": 3331,
+        "hicbcPct": 77,
+        "hicbcChargeGbp": 2564,
+        "netChildBenefitKeptPence": 76705,
+        "status": "PARTIAL_CHARGE"
+      }
+    },
+    {
+      "id": "uk-08-critical-s681c3a-79800-99pct",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681C(3)(a)"
+      ],
+      "derivation": [
+        "1 child 53w = 1433.65 -> s.681C(3)(a) whole=1433 -> 1433*99%=1418.67 -> floor=1418 (NOT 1419!)"
+      ],
+      "input": {
+        "numberOfChildren": "1",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "79800.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "annualChildBenefitWholeGbp": 1433,
+        "hicbcPct": 99,
+        "hicbcChargeGbp": 1418,
+        "netChildBenefitKeptPence": 1565,
+        "status": "PARTIAL_CHARGE"
+      }
+    },
+    {
+      "id": "uk-09-79999-99-99pct",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681C(2)-(3)"
+      ],
+      "derivation": [
+        "ANI=79999.99 -> 99%, HICBC=1418, netKept=15.65"
+      ],
+      "input": {
+        "numberOfChildren": "1",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "79999.99",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "hicbcPct": 99,
+        "hicbcChargeGbp": 1418,
+        "netChildBenefitKeptPence": 1565,
+        "status": "PARTIAL_CHARGE"
+      }
+    },
+    {
+      "id": "uk-10-80000-full-clawback-retains-65p",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681C(2)-(3)"
+      ],
+      "derivation": [
+        "ANI=80000 -> 100%, whole 1433 -> HICBC=1433, netKept=0.65"
+      ],
+      "input": {
+        "numberOfChildren": "1",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "80000.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "hicbcPct": 100,
+        "hicbcChargeGbp": 1433,
+        "netChildBenefitKeptPence": 65,
+        "status": "FULL_CLAWBACK"
+      }
+    },
+    {
+      "id": "uk-11-80000-01-full-clawback",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681C(2)"
+      ],
+      "derivation": [
+        "ANI=80000.01 -> 100%, HICBC=1433, netKept=0.65"
+      ],
+      "input": {
+        "numberOfChildren": "1",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "80000.01",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "hicbcPct": 100,
+        "hicbcChargeGbp": 1433,
+        "netChildBenefitKeptPence": 65,
+        "status": "FULL_CLAWBACK"
+      }
+    },
+    {
+      "id": "uk-12-ras-pension-rescue-to-60k",
+      "kind": "amount",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S3:s.58,s.998"
+      ],
+      "derivation": [
+        "Gross 70000 - 8000*5/4 (10000) = ANI 60000 -> 0%, HICBC=0"
+      ],
+      "input": {
+        "numberOfChildren": "2",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "70000.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "8000.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "aniDisplayPence": 6000000,
+        "hicbcPct": 0,
+        "hicbcChargeGbp": 0,
+        "netChildBenefitKeptPence": 238235,
+        "salarySacrificeNeededPence": 0,
+        "rasNetCashNeededPence": 0,
+        "status": "NO_CHARGE"
+      }
+    },
+    {
+      "id": "uk-13-gift-aid-plus-salary-sacrifice",
+      "kind": "amount",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S3:s.58,s.998"
+      ],
+      "derivation": [
+        "Gross 75000 - 5000 sac - 4000*5/4 (5000 gift) = ANI 65000 -> 25%, floor(2382*25/100)=595"
+      ],
+      "input": {
+        "numberOfChildren": "2",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "75000.00",
+        "extraSalarySacrificeGbp": "5000.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "4000.00"
+      },
+      "expected": {
+        "aniDisplayPence": 6500000,
+        "hicbcPct": 25,
+        "hicbcChargeGbp": 595,
+        "netChildBenefitKeptPence": 178735,
+        "status": "PARTIAL_CHARGE"
+      }
+    },
+    {
+      "id": "uk-14-partial-26-weeks",
+      "kind": "amount",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681C"
+      ],
+      "derivation": [
+        "1 child 26w = 703.30 -> whole 703, ANI=68000 -> 40%, floor(703*40/100)=281"
+      ],
+      "input": {
+        "numberOfChildren": "1",
+        "weeksEntitled": "26",
+        "grossTaxableIncomeGbp": "68000.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "annualChildBenefitPence": 70330,
+        "annualChildBenefitWholeGbp": 703,
+        "hicbcPct": 40,
+        "hicbcChargeGbp": 281,
+        "netChildBenefitKeptPence": 42230,
+        "status": "PARTIAL_CHARGE"
+      }
+    },
+    {
+      "id": "uk-15-zero-children",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681B,s.681C"
+      ],
+      "derivation": [
+        "0 children -> annualCB=0, pct=75, HICBC=0, status=NO_CHILDREN"
+      ],
+      "input": {
+        "numberOfChildren": "0",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "75000.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "weeklyChildBenefitPence": 0,
+        "annualChildBenefitPence": 0,
+        "hicbcPct": 75,
+        "hicbcChargeGbp": 0,
+        "netChildBenefitKeptPence": 0,
+        "status": "NO_CHILDREN"
+      }
+    },
+    {
+      "id": "uk-16-zero-weeks-opted-out",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681B,s.681H"
+      ],
+      "derivation": [
+        "0 weeks entitled -> annualCB=0, HICBC=0, status=NO_WEEKS"
+      ],
+      "input": {
+        "numberOfChildren": "2",
+        "weeksEntitled": "0",
+        "grossTaxableIncomeGbp": "75000.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "annualChildBenefitPence": 0,
+        "hicbcPct": 75,
+        "hicbcChargeGbp": 0,
+        "netChildBenefitKeptPence": 0,
+        "status": "NO_WEEKS"
+      }
+    },
+    {
+      "id": "uk-17-1-week-1pct-rounds-to-zero-charge",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681C(3)"
+      ],
+      "derivation": [
+        "1 child 1w = 27.05 -> whole 27, ANI=60200 -> 1%, floor(27*1/100)=0, status=PARTIAL_CHARGE"
+      ],
+      "input": {
+        "numberOfChildren": "1",
+        "weeksEntitled": "1",
+        "grossTaxableIncomeGbp": "60200.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "annualChildBenefitPence": 2705,
+        "annualChildBenefitWholeGbp": 27,
+        "hicbcPct": 1,
+        "hicbcChargeGbp": 0,
+        "netChildBenefitKeptPence": 2705,
+        "status": "PARTIAL_CHARGE"
+      }
+    },
+    {
+      "id": "uk-18-exact-120k-aa-boundary-false",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S4:HMRC-AA"
+      ],
+      "derivation": [
+        "ANI=120000 -> excess=60000 == standard AA -> exceedsStandardPensionAA=false"
+      ],
+      "input": {
+        "numberOfChildren": "1",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "120000.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "salarySacrificeNeededPence": 6000000,
+        "rasNetCashNeededPence": 4800000,
+        "exceedsStandardPensionAA": false,
+        "hicbcChargeGbp": 1433,
+        "status": "FULL_CLAWBACK"
+      }
+    },
+    {
+      "id": "uk-19-120000-01-aa-boundary-true",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S4:HMRC-AA"
+      ],
+      "derivation": [
+        "ANI=120000.01 -> excess=60000.01 > 60000 -> exceedsStandardPensionAA=true"
+      ],
+      "input": {
+        "numberOfChildren": "1",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "120000.01",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "salarySacrificeNeededPence": 6000001,
+        "exceedsStandardPensionAA": true,
+        "hicbcChargeGbp": 1433,
+        "status": "FULL_CLAWBACK"
+      }
+    },
+    {
+      "id": "uk-20-high-earner-125k-2kids",
+      "kind": "amount",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681C",
+        "S4:HMRC-AA"
+      ],
+      "derivation": [
+        "ANI=125000, 2 kids 53w -> excess=65000, rasNet=52000, AA=true, HICBC=2382, netKept=0.35"
+      ],
+      "input": {
+        "numberOfChildren": "2",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "125000.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "salarySacrificeNeededPence": 6500000,
+        "rasNetCashNeededPence": 5200000,
+        "exceedsStandardPensionAA": true,
+        "hicbcPct": 100,
+        "hicbcChargeGbp": 2382,
+        "netChildBenefitKeptPence": 35,
+        "status": "FULL_CLAWBACK"
+      }
+    },
+    {
+      "id": "uk-21-quarter-pence-ras-no-premature-truncation",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S3:s.58,s.998"
+      ],
+      "derivation": [
+        "Gross 60325.02, netRas=100.01 -> 4*6032502 - 5*10001 = 24080003 quarter-pence = 60200.0075 -> floor(80003/80000)=1%"
+      ],
+      "input": {
+        "numberOfChildren": "1",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "60325.02",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "100.01",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "aniQuarterPence": 24080003,
+        "aniDisplayPence": 6020000,
+        "hicbcPct": 1,
+        "hicbcChargeGbp": 14,
+        "status": "PARTIAL_CHARGE"
+      }
+    },
+    {
+      "id": "uk-22-quarter-pence-ras-just-under-60200",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S3:s.58,s.998"
+      ],
+      "derivation": [
+        "Gross 60325.01, netRas=100.01 -> 4*6032501 - 5*10001 = 24079999 quarter-pence = 60199.9975 -> floor(79999/80000)=0% (naive penny truncation would wrongly give 1%!)"
+      ],
+      "input": {
+        "numberOfChildren": "1",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "60325.01",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "100.01",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "aniQuarterPence": 24079999,
+        "aniDisplayPence": 6019999,
+        "hicbcPct": 0,
+        "hicbcChargeGbp": 0,
+        "status": "BELOW_FIRST_STEP"
+      }
+    },
+    {
+      "id": "uk-23-deductions-exceed-income-floor-zero",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S3:s.58"
+      ],
+      "derivation": [
+        "Deductions exceed gross income -> ANI floored at 0, 0% charge"
+      ],
+      "input": {
+        "numberOfChildren": "1",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "50000.00",
+        "extraSalarySacrificeGbp": "60000.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "aniQuarterPence": 0,
+        "aniDisplayPence": 0,
+        "hicbcPct": 0,
+        "hicbcChargeGbp": 0,
+        "status": "NO_CHARGE"
+      }
+    },
+    {
+      "id": "uk-24-4kids-53wks-64000-20pct",
+      "kind": "amount",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681C",
+        "S5:SI2026/232"
+      ],
+      "derivation": [
+        "4 kids 53w = (27.05+3*17.90)*53 = 80.75*53 = 4279.75 -> whole 4279, 20% -> floor(855.8)=855"
+      ],
+      "input": {
+        "numberOfChildren": "4",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "64000.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "weeklyChildBenefitPence": 8075,
+        "annualChildBenefitPence": 427975,
+        "annualChildBenefitWholeGbp": 4279,
+        "hicbcPct": 20,
+        "hicbcChargeGbp": 855,
+        "netChildBenefitKeptPence": 342475,
+        "status": "PARTIAL_CHARGE"
+      }
+    },
+    {
+      "id": "uk-25-below-60k-55000",
+      "kind": "amount",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681B"
+      ],
+      "derivation": [
+        "ANI=55000 <= 60000 -> 0%, HICBC=0"
+      ],
+      "input": {
+        "numberOfChildren": "2",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "55000.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "hicbcPct": 0,
+        "hicbcChargeGbp": 0,
+        "netChildBenefitKeptPence": 238235,
+        "status": "NO_CHARGE"
+      }
+    },
+    {
+      "id": "uk-26-5kids-53wks-72400-62pct",
+      "kind": "amount",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681C",
+        "S5:SI2026/232"
+      ],
+      "derivation": [
+        "5 kids 53w = 98.65*53 = 5228.45 -> whole 5228, ANI=72400 -> 62%, floor(5228*62/100)=3241"
+      ],
+      "input": {
+        "numberOfChildren": "5",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "72400.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "weeklyChildBenefitPence": 9865,
+        "annualChildBenefitPence": 522845,
+        "annualChildBenefitWholeGbp": 5228,
+        "hicbcPct": 62,
+        "hicbcChargeGbp": 3241,
+        "netChildBenefitKeptPence": 198745,
+        "status": "PARTIAL_CHARGE"
+      }
+    },
+    {
+      "id": "uk-27-ras-ceiling-rounding-odd-pence",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S3:s.58,s.998"
+      ],
+      "derivation": [
+        "ANI=60000.03 -> excess=12 quarter-pence -> salarySacrificeNeeded=3p, rasNetCashNeeded=ceil(12/5)=3p"
+      ],
+      "input": {
+        "numberOfChildren": "1",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "60000.03",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "salarySacrificeNeededPence": 3,
+        "rasNetCashNeededPence": 3,
+        "hicbcPct": 0,
+        "status": "BELOW_FIRST_STEP"
+      }
+    },
+    {
+      "id": "uk-28-gift-aid-only-rescue",
+      "kind": "amount",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S3:s.58,s.998"
+      ],
+      "derivation": [
+        "Gross 62500 - GiftAid 2000*5/4 (2500) = ANI 60000 -> 0%"
+      ],
+      "input": {
+        "numberOfChildren": "1",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "62500.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "2000.00"
+      },
+      "expected": {
+        "aniDisplayPence": 6000000,
+        "hicbcPct": 0,
+        "hicbcChargeGbp": 0,
+        "status": "NO_CHARGE"
+      }
+    },
+    {
+      "id": "uk-29-salary-sacrifice-only-rescue",
+      "kind": "amount",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S3:s.58"
+      ],
+      "derivation": [
+        "Gross 68000 - SalarySac 8000 = ANI 60000 -> 0%"
+      ],
+      "input": {
+        "numberOfChildren": "2",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "68000.00",
+        "extraSalarySacrificeGbp": "8000.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "aniDisplayPence": 6000000,
+        "hicbcPct": 0,
+        "hicbcChargeGbp": 0,
+        "status": "NO_CHARGE"
+      }
+    },
+    {
+      "id": "uk-30-all-three-deductions-combined",
+      "kind": "amount",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S3:s.58,s.998"
+      ],
+      "derivation": [
+        "Gross 90000 - 10000 sac - 8000*5/4 (10000 ras) - 4000*5/4 (5000 gift) = ANI 65000 -> 25%, HICBC=595"
+      ],
+      "input": {
+        "numberOfChildren": "2",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "90000.00",
+        "extraSalarySacrificeGbp": "10000.00",
+        "netRasPensionGbp": "8000.00",
+        "netGiftAidGbp": "4000.00"
+      },
+      "expected": {
+        "aniDisplayPence": 6500000,
+        "hicbcPct": 25,
+        "hicbcChargeGbp": 595,
+        "status": "PARTIAL_CHARGE"
+      }
+    },
+    {
+      "id": "uk-31-10-children-53wks-80k",
+      "kind": "amount",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681C",
+        "S5:SI2026/232"
+      ],
+      "derivation": [
+        "10 kids 53w = (27.05+9*17.90)*53 = 188.15*53 = 9971.95 -> whole 9971, 100% -> HICBC=9971, netKept=0.95"
+      ],
+      "input": {
+        "numberOfChildren": "10",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "80000.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "weeklyChildBenefitPence": 18815,
+        "annualChildBenefitPence": 997195,
+        "annualChildBenefitWholeGbp": 9971,
+        "hicbcPct": 100,
+        "hicbcChargeGbp": 9971,
+        "netChildBenefitKeptPence": 95,
+        "status": "FULL_CLAWBACK"
+      }
+    },
+    {
+      "id": "uk-32-zero-income-full-benefit",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "uk-hmrc-hicbc-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "S1:s.681B"
+      ],
+      "derivation": [
+        "Gross 0 -> ANI=0, 0% charge, full benefit kept"
+      ],
+      "input": {
+        "numberOfChildren": "2",
+        "weeksEntitled": "53",
+        "grossTaxableIncomeGbp": "0.00",
+        "extraSalarySacrificeGbp": "0.00",
+        "netRasPensionGbp": "0.00",
+        "netGiftAidGbp": "0.00"
+      },
+      "expected": {
+        "aniDisplayPence": 0,
+        "hicbcPct": 0,
+        "hicbcChargeGbp": 0,
+        "netChildBenefitKeptPence": 238235,
+        "status": "NO_CHARGE"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "70,000.00",
+        null
+      ],
+      "min": "0",
+      "max": "1000000000",
+      "extra": [
+        [
+          "60000.00",
+          6000000
+        ],
+        [
+          "60199.99",
+          6019999
+        ],
+        [
+          "79800.00",
+          7980000
+        ],
+        [
+          "-0.01",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ]
+      ],
+      "basis": "UK-HICBC-AMOUNT: Strict GBP pence parser (2 decimals, ungrouped, unsigned, 0..10,000,000.00 GBP)"
+    },
+    "fields": {
+      "grossIncomeField": {
+        "field": "grossTaxableIncomeGbp",
+        "outputId": "hicbcChargeGbp",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "70000.00",
+          1191
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "10000000.01",
+            null
+          ],
+          [
+            "70,000.00",
+            null
+          ]
+        ],
+        "basis": "Higher-earner taxable income in GBP (0.00..10,000,000.00)"
+      },
+      "rasPensionField": {
+        "field": "netRasPensionGbp",
+        "outputId": "hicbcChargeGbp",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "8000.00",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-100.00",
+            null
+          ],
+          [
+            "10000000.01",
+            null
+          ]
+        ],
+        "basis": "Net Relief-at-Source personal pension contribution in GBP (grossed up x5/4)"
+      },
+      "childrenField": {
+        "field": "numberOfChildren",
+        "outputId": "weeklyChildBenefitPence",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "2",
+          4495
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "21",
+            null
+          ],
+          [
+            "1.5",
+            null
+          ]
+        ],
+        "basis": "Qualifying children integer (0..20)"
+      },
+      "weeksField": {
+        "field": "weeksEntitled",
+        "outputId": "annualChildBenefitPence",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "53",
+          238235
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "54",
+            null
+          ],
+          [
+            "52.5",
+            null
+          ]
+        ],
+        "basis": "Child Benefit entitlement weeks in 2026/27 (0..53 Mondays)"
+      }
+    },
+    "boundaries": {
+      "hicbcFirstStepBoundary": {
+        "field": "grossTaxableIncomeGbp",
+        "outputId": "hicbcChargeGbp",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          "60000.00",
+          0
+        ],
+        "at": [
+          "60199.99",
+          0
+        ],
+        "after": [
+          "60200.00",
+          23
+        ],
+        "basis": "ITEPA 2003 s.681C(3) £60,200 first 1% step for default 2 children 53 weeks (floor(2382*1/100)=23)"
+      },
+      "hicbcUpper80kBoundary": {
+        "field": "grossTaxableIncomeGbp",
+        "outputId": "hicbcChargeGbp",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          "79800.00",
+          2358
+        ],
+        "at": [
+          "80000.00",
+          2382
+        ],
+        "after": [
+          "80000.01",
+          2382
+        ],
+        "basis": "ITEPA 2003 s.681C(2)-(3) £80,000 100% cap with whole-pound floor (2382.35 -> £2,382)"
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "英國 2026/27 稅年高收入兒童福利追回稅（HICBC：ITEPA 2003 ss.681B–681H、Finance (No. 2) Act 2024 c.12 s.5、SI 2026/232 每週 £27.05 / £17.90、53 個星期一、£60,000–£80,000 每 £200 追回 1% 及三重法定向下取整、反推自提退休金全保福利）之桌機雙欄、手機觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵盤、手機觸控與離線保存",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "uk-child-benefit-charge-2026",
+      "name": "輸入合資格子女數、2026/27 請領週數（0–53 週）、較高所得者應稅所得、額外薪資犧牲、SIPP 稅源減免淨額與 Gift Aid 淨額，即時試算 ANI、HICBC 追回比例與整鎊應繳稅額、實際淨保留福利金與反推自提退休金全保額度並匯出 CSV／A4",
+      "sources": ["devices"],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "觸控目標 ≥ 44px，首屏即見 2026/27 HICBC 應繳稅額、淨保留福利與退休金全保建議",
+          "fallback": "保留完整欄位輸入、四組情境預設與純文字複製區",
+          "reason": "英國中高收入家庭於手機快速試算 £60k–£80k 區間追回稅與 SIPP 提撥金額"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向檢視後無水平捲軸或遮擋，所有互動熱區 ≥ 36px",
+          "fallback": "保留垂直捲動與完整輸入對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左欄輸入右欄結果一屏收斂，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對 HMRC Self Assessment / PAYE 追回稅與退休金規劃"
+        }
+      ]
+    }
+  ]
+}
