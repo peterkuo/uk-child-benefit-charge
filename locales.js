@@ -86,7 +86,8 @@ const messages = {
     checking: 'Checking…',
     latest: 'Up to date',
     updated: 'Updated — ready to reload',
-    updateFailed: 'Update check failed'
+    updateFailed: 'Update check failed',
+    shareApp: "Share this app"
   },
   'zh-TW': {
     appName: '英國高收入兒童福利追回稅',
@@ -173,7 +174,8 @@ const messages = {
     checking: '檢查中…',
     latest: '已是最新版',
     updated: '已更新——可重新載入',
-    updateFailed: '檢查更新失敗'
+    updateFailed: '檢查更新失敗',
+    shareApp: "分享這個 App"
   }
 };
 

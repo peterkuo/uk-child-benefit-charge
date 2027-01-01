@@ -19,7 +19,7 @@ const { messages } = require(path.join(root, 'locales.js'));
 test('R219 test scope is versioned, linked and confirmed', () => {
   const profile = JSON.parse(read('tools/test-profile.json'));
   assert.equal(profile.status, 'confirmed');
-  assert.equal(profile.checkedVersion, 'v001');
+  assert.equal(profile.checkedVersion, 'v003');
   assert.ok(Array.isArray(profile.tasks) && profile.tasks.length >= 1);
 });
 
